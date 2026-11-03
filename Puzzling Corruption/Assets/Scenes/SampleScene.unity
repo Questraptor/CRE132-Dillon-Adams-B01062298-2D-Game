@@ -756,6 +756,8 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 41fb8f1855eb3e1458186c0d9091fa89, type: 2}
   - m_RefCount: 7
     m_Data: {fileID: 11400000, guid: c638fe2a6d8b7cf469eb0823b3d74f89, type: 2}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   m_TileSpriteArray:
   - m_RefCount: 23
     m_Data: {fileID: -1347532211411968617, guid: 21fe5112ce2bdd64dacdefb0a3de017b, type: 3}
@@ -763,6 +765,8 @@ Tilemap:
     m_Data: {fileID: -5018643389867811520, guid: c2bf96a7fed124d42b6955251784d308, type: 3}
   - m_RefCount: 7
     m_Data: {fileID: -8603129082190354160, guid: a84aae873de917845b3c084d5d652058, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   m_TileMatrixArray:
   - m_RefCount: 31
     m_Data:

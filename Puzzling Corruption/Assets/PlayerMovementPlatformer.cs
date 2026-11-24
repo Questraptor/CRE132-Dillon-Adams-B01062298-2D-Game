@@ -48,7 +48,7 @@ public class PlayerMovementPlatformer : MonoBehaviour
         move = context.ReadValue<Vector2>().x;
     }
 
-    void Jumping(InputAction.CallbackContext context)
+    public void Jumping(InputAction.CallbackContext context)
     {
         if (context.performed)
         {
@@ -70,8 +70,8 @@ public class PlayerMovementPlatformer : MonoBehaviour
         isGrounded = Physics2D.OverlapCircle(groundCheckTransform.position, groundCheckRadius, groundLayer);
 
         rb.linearVelocityX = move * speed;
-    }
 
+    }
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;

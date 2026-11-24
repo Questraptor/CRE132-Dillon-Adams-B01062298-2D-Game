@@ -21,6 +21,22 @@ public class PlayerMovementPlatformer : MonoBehaviour
 
     Rigidbody2D rb;
 
+    public float wallJumpTime = 0.2f;
+
+    public float wallSlideSpeed = 0.3f;
+
+    public float wallDistance = 0.5f;
+
+    bool isWallSliding = false;
+
+    RaycastHit2D WallCheckHit;
+
+    float jumpTime;
+
+    bool isFacingRight = true;
+
+    public LayerMask wallLayer;
+
     void Awake()
     {
         actions = new InputSystem_Actions();
@@ -52,7 +68,7 @@ public class PlayerMovementPlatformer : MonoBehaviour
     {
         if (context.performed)
         {
-            if (isGrounded)
+            if (isGrounded || isWallSliding)
             {
                 rb.linearVelocityY = jumpForce;
             }
@@ -70,6 +86,45 @@ public class PlayerMovementPlatformer : MonoBehaviour
         isGrounded = Physics2D.OverlapCircle(groundCheckTransform.position, groundCheckRadius, groundLayer);
 
         rb.linearVelocityX = move * speed;
+
+
+    }
+    void FixedUpdate()
+    {
+        if (rb.linearVelocityX < 0)
+        {
+            isFacingRight = false;
+        }
+        else if (rb.linearVelocityX > 0)
+        {
+            isFacingRight = true;
+        }
+
+        if (isFacingRight)
+        {
+            WallCheckHit = Physics2D.Raycast(transform.position, new Vector2(wallDistance, 0), wallDistance, wallLayer);
+            //Debug.DrawRay(transform.position, new Vector2(wallDistance, 0), Color.green);
+        }
+        else
+        {
+            WallCheckHit = Physics2D.Raycast(transform.position, new Vector2(-wallDistance, 0), wallDistance, wallLayer);
+            //Debug.DrawRay(transform.position, new Vector2(-wallDistance, 0), Color.green);
+        }
+
+        if(WallCheckHit && !isGrounded && rb.linearVelocityX != 0)
+        {
+            isWallSliding = true;
+            jumpTime = Time.time + wallJumpTime;
+        }
+        else if (jumpTime < Time.time)
+        {
+            isWallSliding = false;
+        }
+
+        if (isWallSliding)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Clamp(rb.linearVelocity.y, wallSlideSpeed, float.MaxValue));
+        }
 
     }
     void OnDrawGizmosSelected()

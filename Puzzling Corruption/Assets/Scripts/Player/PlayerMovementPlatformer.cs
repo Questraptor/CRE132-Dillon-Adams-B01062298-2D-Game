@@ -71,6 +71,18 @@ public class PlayerMovementPlatformer : MonoBehaviour
             if (isGrounded || isWallSliding)
             {
                 rb.linearVelocityY = jumpForce;
+                
+                if (isWallSliding)
+                {
+                    if (isFacingRight)
+                    {
+                        move = -1;
+                    }
+                    else
+                    {
+                        move = 1;
+                    }
+                }
             }
         }
     }

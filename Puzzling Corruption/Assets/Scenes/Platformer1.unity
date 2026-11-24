@@ -4564,7 +4564,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   wallJumpTime: 0.2
-  wallSlideSpeed: 0.3
+  wallSlideSpeed: -1
   wallDistance: 0.8
   wallLayer:
     serializedVersion: 2

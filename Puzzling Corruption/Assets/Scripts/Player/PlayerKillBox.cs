@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerDeath : MonoBehaviour
@@ -20,7 +21,11 @@ public class PlayerDeath : MonoBehaviour
     {
         if(other.gameObject.CompareTag("Player"))
         {
-            player.transform.position = respawnPoint.position;
+            PlayerHealth playerHealth = other.gameObject.GetComponent<PlayerHealth>();
+            if (playerHealth)
+            {
+                playerHealth.currentHealth = 0;
+            }
         }
     }
 }

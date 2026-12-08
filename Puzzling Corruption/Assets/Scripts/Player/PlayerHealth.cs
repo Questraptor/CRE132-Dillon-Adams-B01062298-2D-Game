@@ -1,12 +1,15 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using System;
+using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
 {
     public int maxHealth = 4;
     private bool EnemyCollision;
     public int currentHealth;
+    public static event Action OnPlayerDeath;
 
     public PlayerHealthBar healthUI;
 
@@ -19,7 +22,7 @@ public class PlayerHealth : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-       Enemy enemy = collision.GetComponent<Enemy>();
+       enemyPatrol enemy = collision.GetComponent<enemyPatrol>();
         if (enemy)
         {
             TakeDamage(enemy.damage);
@@ -30,10 +33,6 @@ public class PlayerHealth : MonoBehaviour
     {
         currentHealth -= damage;
         healthUI.UpdateHearts(currentHealth);
-
-        if (currentHealth <= 0)
-        {
-            //Die();
-        }
+        OnPlayerDeath.Invoke();
     }
 }

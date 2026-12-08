@@ -1,3 +1,4 @@
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,6 +7,8 @@ public class PlayerMovementPlatformer : MonoBehaviour
     public InputSystem_Actions actions;
 
     public float speed;
+
+    [SerializeField] private Animator animator;
 
     public float jumpForce;
 
@@ -71,7 +74,7 @@ public class PlayerMovementPlatformer : MonoBehaviour
             if (isGrounded || isWallSliding)
             {
                 rb.linearVelocityY = jumpForce;
-                
+
                 if (isWallSliding)
                 {
                     if (isFacingRight)
@@ -106,42 +109,84 @@ public class PlayerMovementPlatformer : MonoBehaviour
         if (rb.linearVelocityX < 0)
         {
             isFacingRight = false;
+            animator.SetBool("isFacingRight", false);
         }
         else if (rb.linearVelocityX > 0)
         {
             isFacingRight = true;
+            animator.SetBool("isFacingRight", true);
         }
 
-        if (isFacingRight)
+        if (move == 0)
         {
-            WallCheckHit = Physics2D.Raycast(transform.position, new Vector2(wallDistance, 0), wallDistance, wallLayer);
-            //Debug.DrawRay(transform.position, new Vector2(wallDistance, 0), Color.green);
+            animator.SetBool("isWalking", false);
         }
         else
         {
-            WallCheckHit = Physics2D.Raycast(transform.position, new Vector2(-wallDistance, 0), wallDistance, wallLayer);
-            //Debug.DrawRay(transform.position, new Vector2(-wallDistance, 0), Color.green);
+            animator.SetBool("isWalking", true);
+        }
+        
+        if (isGrounded == true)
+        {
+            animator.SetBool("isGrounded", true);
+        }
+        else
+        {
+            animator.SetBool("isGrounded", false);
         }
 
-        if(WallCheckHit && !isGrounded && rb.linearVelocityX != 0)
+        if (isGrounded == false && rb.linearVelocityY < 0)
         {
-            isWallSliding = true;
-            jumpTime = Time.time + wallJumpTime;
+            animator.SetBool("isFalling", true);
         }
-        else if (jumpTime < Time.time)
+        else if (isGrounded == false && rb.linearVelocityY > 0)
         {
-            isWallSliding = false;
+            animator.SetBool("isFalling", false);
         }
-
-        if (isWallSliding)
+        else if (isGrounded == true)
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Clamp(rb.linearVelocity.y, wallSlideSpeed, float.MaxValue));
+            animator.SetBool("isFalling", false);
         }
 
+        if (isWallSliding == true)
+        {
+            animator.SetBool("isWallSliding", true);
+        }
+        else
+        {
+            animator.SetBool("isWallSliding", false);
+        }
+
+            if (isFacingRight)
+            {
+                WallCheckHit = Physics2D.Raycast(transform.position, new Vector2(wallDistance, 0), wallDistance, wallLayer);
+                //Debug.DrawRay(transform.position, new Vector2(wallDistance, 0), Color.green);
+            }
+            else
+            {
+                WallCheckHit = Physics2D.Raycast(transform.position, new Vector2(-wallDistance, 0), wallDistance, wallLayer);
+                //Debug.DrawRay(transform.position, new Vector2(-wallDistance, 0), Color.green);
+            }
+
+            if (WallCheckHit && !isGrounded && rb.linearVelocityX != 0)
+            {
+                isWallSliding = true;
+                jumpTime = Time.time + wallJumpTime;
+            }
+            else if (jumpTime < Time.time)
+            {
+                isWallSliding = false;
+            }
+
+            if (isWallSliding)
+            {
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Clamp(rb.linearVelocity.y, wallSlideSpeed, float.MaxValue));
+            }
+
+        }
+        void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(groundCheckTransform.position, groundCheckRadius);
+        }
     }
-    void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(groundCheckTransform.position, groundCheckRadius);
-    }
-}

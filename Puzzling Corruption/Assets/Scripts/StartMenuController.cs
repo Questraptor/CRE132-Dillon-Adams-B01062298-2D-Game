@@ -3,6 +3,10 @@ using UnityEngine.SceneManagement;
 
 public class StartMenuController : MonoBehaviour
 {
+    void Start()
+    {
+        SceneManager.UnloadSceneAsync("Platformer1");
+    }
     public void OnStartClick()
     {
         SceneManager.LoadScene("Platformer1");

@@ -21,11 +21,7 @@ public class PlayerDeath : MonoBehaviour
     {
         if(other.gameObject.CompareTag("Player"))
         {
-            PlayerHealth playerHealth = other.gameObject.GetComponent<PlayerHealth>();
-            if (playerHealth)
-            {
-                playerHealth.currentHealth = 0;
-            }
+            player.transform.position = respawnPoint.position;
         }
     }
 }

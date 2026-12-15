@@ -15,8 +15,9 @@ public class PlayerHealth : MonoBehaviour
 
     void Start()
     {
-        ResetHealth();
-        GameController.OnRestart += ResetHealth;
+        currentHealth = maxHealth;
+        healthUI.SetMaxHearts(maxHealth);
+        //GameController.OnRestart += ResetHealth;
     }
 
 
@@ -28,11 +29,11 @@ public class PlayerHealth : MonoBehaviour
             TakeDamage(enemy.damage);
         }
     }
-    void ResetHealth()
+    /*void ResetHealth()
     {
         currentHealth = maxHealth;
         healthUI.SetMaxHearts(maxHealth);
-    }
+    }*/
     private void TakeDamage(int damage)
     {
         currentHealth -= damage;

@@ -41,5 +41,26 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Sky
+    uniqueID: 237528307
+    locked: 0
+  - name: Mountain
+    uniqueID: 3915359505
+    locked: 0
+  - name: Hills
+    uniqueID: 782863291
+    locked: 0
+  - name: Landscape
+    uniqueID: 2787842299
+    locked: 0
+  - name: Grid
+    uniqueID: 2284834779
+    locked: 0
+  - name: Player
+    uniqueID: 376504335
+    locked: 0
+  - name: Enenmies
+    uniqueID: 2356945231
+    locked: 0
   m_RenderingLayers:
   - Default

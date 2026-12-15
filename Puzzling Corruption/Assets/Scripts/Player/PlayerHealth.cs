@@ -33,6 +33,9 @@ public class PlayerHealth : MonoBehaviour
     {
         currentHealth -= damage;
         healthUI.UpdateHearts(currentHealth);
-        OnPlayerDeath.Invoke();
+        if(currentHealth <= 0)
+        {
+            OnPlayerDeath.Invoke();
+        }
     }
 }
